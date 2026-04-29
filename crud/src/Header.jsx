@@ -4,9 +4,9 @@ import { Link } from 'react-router-dom'
 
 const Header = () => {
   return (
-    <header className='container-fluid bg-dark-subtle pt-3 mb-3'>
-        <nav className='nav nav-tabs bg-dark-subtle'>
-            <Link className='nav-link active' to={'/'}>Home</Link>
+    <header className='container-fluid bg-dark pt-3'>
+        <nav className='nav nav-tabs bg-dark'>
+            <Link id='linkId' className='nav-link active bg-warning-subtle' to={'/'}>Home</Link>
         </nav>
     </header>
   )

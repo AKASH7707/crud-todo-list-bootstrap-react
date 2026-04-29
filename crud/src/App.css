@@ -1,3 +1,11 @@
 #homeContainer{
   height: 100%;
 }
+
+#home {
+  background-image: linear-gradient(to right, rgb(255, 155, 188), rgb(208, 242, 121), rgb(255, 235, 155));
+}
+
+#linkId {
+  background-image: radial-gradient(rgb(255, 155, 188));
+}

@@ -1,20 +1,36 @@
 {
   "todo": [
     {
-      "task": "Buy Groceries",
+      "todoName": "running",
       "id": 1
     },
     {
-      "task": "Make Breakfast",
+      "todoName": "watching movie",
       "id": 2
     },
     {
-      "task": "Clean House",
+      "todoName": "cooking",
       "id": 3
     },
     {
-      "newTask": "Watch Cricket",
+      "todoName": "playing football",
       "id": 4
+    },
+    {
+      "todoName": "shopping",
+      "id": 5
+    },
+    {
+      "todoName": "Play Video Game",
+      "id": 6
+    },
+    {
+      "todoName": "ppoasd",
+      "id": 7
+    },
+    {
+      "todoName": "adfadf",
+      "id": 8
     }
   ]
 }

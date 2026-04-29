@@ -1,44 +1,94 @@
-import React from 'react'
+import axios from 'axios';
+import React, { useEffect, useState } from 'react'
+
 
 const Home = () => {
 
-    let onRead = () => {
-        
+    const [inputVal, setInputVal] = useState('');
+    const [todos, setTodos] = useState([]);
+    const [change, setChange] = useState([]);
+
+    useEffect(() => {
+        getData()
+    }, [change])
+
+    const onAddClick = async () => {
+        try {
+            if(inputVal === ""){
+                alert("Please enter a todo");
+            }else{
+                // create a object 
+                let reqBody = {
+                    todoName : inputVal
+                }
+
+                let apiResponse = await axios.post("http://localhost:3000/todo", reqBody);
+                if(apiResponse.status === 201){
+                    alert("Successfully Added");
+                    setChange(apiResponse)
+                }else{
+                    alert("Something went wrong while adding todo")
+                }
+
+            }
+        } catch (error) {
+            console.log(error);
+            alert("Failed to add todo");
+        }
+        // getData()
     }
 
+    const getData = async () => {
+        try {
+            let apiResponse = await axios.get("http://localhost:3000/todo");
+            if(apiResponse.status == 200){
+                setTodos(apiResponse.data);
+            }
+        } catch (error) {
+            console.log(error);
+            alert("Failed to get todo list");
+        }
+    }
+
+    
 
   return (
-    <section>
-        <h1 className='display-3 fw-bold text-center text-primary'>Todo List</h1>
+    <section id='home' className='vh-100 pt-4'>
+        <h1 className='display-3 fw-bold text-center text-success-emphasis'>Todo List</h1>
         <div className='d-flex justify-content-center'>
-            <div id='homeContainer' className='w-50 border border-black rounded-5'>
-                <div className='d-flex justify-content-center m-5 gap-4'>
-                    <input className='form-control' type="text" placeholder='Enter Todo' />
-                    <button className='btn btn-outline-success'>Add</button>
+            <div id='homeContainer' className='w-50 border border-black rounded-5 shadow-lg'>
+                <div className='d-flex justify-content-center mx-5 mt-5 mb-3 gap-4'>
+                    <input className='form-control' type="text" placeholder='Enter Todo' onChange={(e) => setInputVal(e.target.value)}/>
+                    <button onClick={onAddClick} className='btn btn-lg btn-outline-success'>Add</button>
                 </div>
-                <div className='p-3'>
-                    <table className='table table-dark table-bordered border-primary table-striped-columns table-hover'>
-                        <thead className='text-center'>
+                <div className='p-2'>
+                    <table className='table table-dark table-bordered border-success table-striped-columns table-hover text-center'>
+                        <thead className=''>
                             <tr>
-                                <th colSpan={2}>Todos</th>
+                                <th >Id</th>
+                                <th >Todos</th>
                                 <th >Options</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td colSpan={2}>New Task asdfasdfafadfasdfsdfasdfasdf</td>
-                                <td>
-                                    <button className='btn btn-warning'>Edit</button>
-                                    <button className='ms-3 btn btn-danger'>Delete</button>
-                                </td>
-                            </tr>
-                            <tr>
-                                <td colSpan={2}>New </td>
-                                <td >
-                                    <button className='btn btn-warning'>Edit</button>
-                                    <button className='ms-3 btn btn-danger'>Delete</button>
-                                </td>
-                            </tr>
+                            {
+                            todos.length>0 ? <>
+                                    {
+                                        todos.map((eachTodo) => (
+                                            <tr>
+                                                <td >{eachTodo.id}</td>
+                                                <td >{eachTodo.todoName}</td>
+                                                <td >
+                                                    <button className='btn btn-warning'>Edit</button>
+                                                    <button className='ms-3 btn btn-danger'>Delete</button>
+                                                </td>
+                                            </tr>
+                                        ))
+                                    }
+                            </> : console.log("Nothing added")
+                            
+                            }
+                            
                         </tbody>
                     </table>
                 </div>
