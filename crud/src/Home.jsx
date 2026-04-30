@@ -7,6 +7,8 @@ const Home = () => {
     const [inputVal, setInputVal] = useState('');
     const [todos, setTodos] = useState([]);
     const [change, setChange] = useState([]);
+    const [showEdit, setShowEdit] = useState(false);
+    const [editId, setEditId] = useState(null);
 
     useEffect(() => {
         getData()
@@ -50,7 +52,38 @@ const Home = () => {
         }
     }
 
-    
+    const onDelete = async (id) => {
+        try {
+            let apiResponse = await axios.delete(`http://localhost:3000/todo/${id}`);
+            console.log(apiResponse)
+            if(apiResponse.status === 200){
+                alert("Deleted Successfully");
+                setChange(apiResponse);
+            }
+        } catch (error) {
+            console.log(error);
+            alert("something went wrong while Delting")
+        }
+    }
+
+    const onEditTodo = async () => {
+        try {
+            let reqBody = {
+                    todoName : inputVal
+            }
+            let apiResponse = await axios.put(`http://localhost:3000/todo/${editId}`, reqBody);
+            console.log(apiResponse)
+            if(apiResponse.status === 200){
+                setShowEdit(false);
+                setInputVal("");
+                setEditId(null);
+                setChange(apiResponse);
+            }
+        } catch (error) {
+            console.log(error);
+            alert("Failed to Edit todo");
+        }
+    }
 
   return (
     <section id='home' className='vh-100 pt-4'>
@@ -58,8 +91,10 @@ const Home = () => {
         <div className='d-flex justify-content-center'>
             <div id='homeContainer' className='w-50 border border-black rounded-5 shadow-lg'>
                 <div className='d-flex justify-content-center mx-5 mt-5 mb-3 gap-4'>
-                    <input className='form-control' type="text" placeholder='Enter Todo' onChange={(e) => setInputVal(e.target.value)}/>
-                    <button onClick={onAddClick} className='btn btn-lg btn-outline-success'>Add</button>
+                    <input className='form-control' value={inputVal} type="text" placeholder='Enter Todo' onChange={(e) => setInputVal(e.target.value)}/>
+                    {
+                        showEdit ? <button className='btn btn-lg btn-warning' onClick={onEditTodo}>Edit</button> : <button onClick={onAddClick} className='btn btn-lg btn-outline-success'>Add</button>
+                    }
                 </div>
                 <div className='p-2'>
                     <table className='table table-dark table-bordered border-success table-striped-columns table-hover text-center'>
@@ -79,13 +114,21 @@ const Home = () => {
                                                 <td >{eachTodo.id}</td>
                                                 <td >{eachTodo.todoName}</td>
                                                 <td >
-                                                    <button className='btn btn-warning'>Edit</button>
-                                                    <button className='ms-3 btn btn-danger'>Delete</button>
+                                                    <button className='btn btn-warning' onClick={() => {
+                                                        setInputVal(eachTodo.todoName);
+                                                        setShowEdit(true);
+                                                        setEditId(eachTodo.id)
+                                                    }}>Edit</button>
+                                                    <button className='ms-3 btn btn-danger'onClick={() => onDelete(eachTodo.id)}>Delete</button>
                                                 </td>
                                             </tr>
                                         ))
                                     }
-                            </> : console.log("Nothing added")
+                            </> : <tr>
+                                <td>-</td>
+                                <td>Nothing added</td>
+                                <td>-</td>
+                            </tr>
                             
                             }
                             

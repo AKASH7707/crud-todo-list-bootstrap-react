@@ -1,36 +1,12 @@
 {
   "todo": [
     {
-      "todoName": "running",
+      "todoName": "Running",
       "id": 1
     },
     {
-      "todoName": "watching movie",
+      "todoName": "cooking cooking",
       "id": 2
-    },
-    {
-      "todoName": "cooking",
-      "id": 3
-    },
-    {
-      "todoName": "playing football",
-      "id": 4
-    },
-    {
-      "todoName": "shopping",
-      "id": 5
-    },
-    {
-      "todoName": "Play Video Game",
-      "id": 6
-    },
-    {
-      "todoName": "ppoasd",
-      "id": 7
-    },
-    {
-      "todoName": "adfadf",
-      "id": 8
     }
   ]
 }
